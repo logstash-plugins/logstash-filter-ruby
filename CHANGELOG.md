@@ -1,5 +1,5 @@
 ## 3.1.9
- - Fix: validate the types of the `script_params`, `tag_on_exception` and `tag_with_exception_message` options at startup, so invalid values (e.g. an array for `tag_on_exception`) are rejected with a configuration error instead of crashing the worker later [#67](https://github.com/logstash-plugins/logstash-filter-ruby/issues/67)
+ - Fix: validate the types of the `script_params`, `tag_on_exception` and `tag_with_exception_message` options at startup, so invalid values (e.g. an array for `tag_on_exception`) are rejected with a configuration error instead of crashing the worker later [#71](https://github.com/logstash-plugins/logstash-filter-ruby/pull/71)
 
 ## 3.1.8
  - [DOC] Added doc to describe the option `tag_with_exception_message`[#62](https://github.com/logstash-plugins/logstash-filter-ruby/pull/62)
