@@ -40,13 +40,13 @@ class LogStash::Filters::Ruby < LogStash::Filters::Base
   config :path, :validate => :path
 
   # Parameters for this specific script
-  config :script_params, :type => :hash, :default => {}
+  config :script_params, :validate => :hash, :default => {}
 
   # Tag to add to events that cause an exception in the script filter
-  config :tag_on_exception, :type => :string, :default => "_rubyexception"
+  config :tag_on_exception, :validate => :string, :default => "_rubyexception"
 
   # Flag for add exception message to tag_on_exception
-  config :tag_with_exception_message, :type => :boolean, :default => false
+  config :tag_with_exception_message, :validate => :boolean, :default => false
 
   def initialize(*params)
     super(*params)

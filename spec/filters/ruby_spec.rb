@@ -168,4 +168,40 @@ describe LogStash::Filters::Ruby do
       end
     end
   end
+
+  context "config validation" do
+    it "accepts the defaults" do
+      filter = described_class.new("code" => "event.set('a', 1)")
+      expect(filter.tag_on_exception).to eq("_rubyexception")
+      expect(filter.tag_with_exception_message).to be false
+      expect(filter.script_params).to eq({})
+    end
+
+    it "accepts valid values" do
+      filter = described_class.new("code" => "", "tag_on_exception" => "failed",
+                                   "tag_with_exception_message" => true,
+                                   "script_params" => { "a" => "b" })
+      expect(filter.tag_on_exception).to eq("failed")
+      expect(filter.tag_with_exception_message).to be true
+      expect(filter.script_params).to eq({ "a" => "b" })
+    end
+
+    it "rejects an array for tag_on_exception" do
+      expect do
+        described_class.new("code" => "event.set('a', 1)", "tag_on_exception" => ["a", "b"])
+      end.to raise_error(LogStash::ConfigurationError)
+    end
+
+    it "rejects a non-boolean tag_with_exception_message" do
+      expect do
+        described_class.new("code" => "event.set('a', 1)", "tag_with_exception_message" => "maybe")
+      end.to raise_error(LogStash::ConfigurationError)
+    end
+
+    it "rejects a non-hash script_params" do
+      expect do
+        described_class.new("code" => "event.set('a', 1)", "script_params" => "oops")
+      end.to raise_error(LogStash::ConfigurationError)
+    end
+  end
 end
